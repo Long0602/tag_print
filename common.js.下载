@@ -1,0 +1,28 @@
+window.T = {};
+var url = function(name){
+  var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+  var r = window.location.search.substr(1).match(reg);
+  if(r!=null){
+    return decodeURI(r[2]);
+  }
+  return null;
+};
+T.p = url;
+
+$.ajaxSetup({
+  dataType: "json",
+  contentType: "application/json;charset=utf-8",
+  headers: {
+    "token": T.p("token")
+  }
+})
+
+function getPathName(){
+   if(window.location.pathname){
+     var pathnameArray = window.location.pathname.split("/");
+     if(pathnameArray.length > 3){
+        return "/" + pathnameArray[1] + "/" + pathnameArray[2];
+     }
+  }
+  return "";
+}

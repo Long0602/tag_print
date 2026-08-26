@@ -1,0 +1,38 @@
+# GitHub Actions 自动打包：无需本地 Windows 电脑
+# 把项目文件夹上传到 GitHub 仓库后：
+#   1. 打开仓库页面 -> Actions 标签页
+#   2. 左侧点 "打包Windows EXE" -> 右侧 "Run workflow" 按钮
+#   3. 运行完成后，在工作流页面底部 "Artifacts" 下载 备货标签转Excel.zip
+#      （zip 里就是 exe，发给同事双击即可用）
+name: 打包Windows EXE
+
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - 'export_labels_to_excel.py'
+      - '.github/workflows/build-exe.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install pyinstaller xlsxwriter pillow
+
+      - name: 打包 exe
+        run: pyinstaller --onefile --windowed --clean --name 备货标签转Excel export_labels_to_excel.py
+
+      - name: 上传 exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: 备货标签转Excel
+          path: dist/备货标签转Excel.exe

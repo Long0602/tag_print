@@ -1,0 +1,82 @@
+var hiprintTemplate;
+var templateCode;
+var token;
+var printCountFlag;
+var ids;
+var updatePrintCountUrl;
+var pathname = "";
+
+var autoConnect = window['vue-plugin-hiprint'].autoConnect,
+  disAutoConnect = window['vue-plugin-hiprint'].disAutoConnect,
+  defaultElementTypeProvider = window['vue-plugin-hiprint'].defaultElementTypeProvider;
+  // 取消自动连接
+  disAutoConnect();
+
+$(document).ready(function () {
+   pathname = getPathName();
+   templateCode = T.p("templateCode");
+   token = T.p("token");
+   printCountFlag = T.p("printCountFlag");
+   ids = T.p("ids");
+   if(!ids){
+     ids = T.p("id");
+   }
+
+   if(templateCode){
+        //gysp/core
+        $.get(pathname+"/system/print/template/query?businessType="+templateCode, function(res){
+            if(res.bizContent){
+                var templateVO = res.bizContent;
+                paramData = JSON.parse(templateVO.paramData);
+                console.log("paramData",paramData);
+
+                var templateJson = null;
+                if(paramData.template){
+                   templateJson = JSON.parse(decodeURIComponent(paramData.template));
+                }else{
+                   templateJson = defaultTemplate[templateCode];
+                }
+
+                if(!templateJson){
+                   alert("未配置模板");
+                   return;
+                }
+
+                if(!paramData.url){
+                   alert("接口url未配置");
+                   return;
+                }
+                updatePrintCountUrl = pathname+paramData.url;
+
+                hiprintTemplate = new hiprint.PrintTemplate({
+                    template: templateJson
+                });
+
+                previewPrint(pathname+paramData.url+window.location.search);
+            }else{
+              alert("未设置模板");
+            }
+        })
+   }
+
+    $('#A4_printByHtml').click(function () {
+      hiprintTemplate.printByHtml($('#prevViewDiv'));
+      if(printCountFlag && printCountFlag == 1){
+        var data = {ids: ids.split(",")};
+        $.post(updatePrintCountUrl, JSON.stringify(data), function(res){
+           console.log(res);
+        })
+      }
+    });
+
+})
+
+var previewPrint = function(url){
+    $.get(url, function(res){
+        if(res.bizContent){
+            $('#prevViewDiv').html(hiprintTemplate.getHtml(res.bizContent))
+        }else{
+            alert("未查询到数据");
+        }
+    })
+}

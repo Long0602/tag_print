@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge,chrome=1"><meta name=renderer content=webkit><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><script src=sliceCaptcha/js/jquery.js></script><script src=sliceCaptcha/js/sliceCaptcha.js></script><script src=sliceCaptcha/js/mousetrack.js></script><script src=sliceCaptcha/js/sensor.js></script><script src=sliceCaptcha/js/navigatorfinger.js></script><script src=sliceCaptcha/js/windowfinger.js></script><script src=sliceCaptcha/js/DES3.js></script><script src=sliceCaptcha/js/sha256.js></script><script src=sliceCaptcha/js/jquery.base64.js></script><link rel=stylesheet type=text/css href=sliceCaptcha/css/sliceCaptcha.css><link rel=icon href=/logo.png><title>供应商协同平台</title><style>/*滚顶条宽度*/
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      /*滚顶条背景*/
+      ::-webkit-scrollbar-track {
+          -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0);
+          background: rgba(224, 227, 235, 0);
+      }
+
+      /*滚顶条颜色*/
+      ::-webkit-scrollbar-thumb {
+          -webkit-box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+          background-color: #E0E3EB;
+          border-radius: 10px;
+      }</style><link href=/css/chunk-198d40aa.a93c095c.css rel=prefetch><link href=/css/chunk-357f4f2c.ffd4710f.css rel=prefetch><link href=/css/chunk-52e459d1.11869ac1.css rel=prefetch><link href=/css/chunk-56f47a01.ce5f23c3.css rel=prefetch><link href=/css/chunk-598ef6bc.1e610472.css rel=prefetch><link href=/css/chunk-626f6794.5fafd386.css rel=prefetch><link href=/css/chunk-e43a47d2.912de31e.css rel=prefetch><link href=/js/chunk-07d4c808.1808636b.js rel=prefetch><link href=/js/chunk-1586f3ed.04c6d832.js rel=prefetch><link href=/js/chunk-198d40aa.edfd28b5.js rel=prefetch><link href=/js/chunk-2d22d1f5.faf3e864.js rel=prefetch><link href=/js/chunk-2d230fe7.88d268ff.js rel=prefetch><link href=/js/chunk-357f4f2c.19f243a0.js rel=prefetch><link href=/js/chunk-3fec1762.5260b9a9.js rel=prefetch><link href=/js/chunk-451126aa.e2c7eec3.js rel=prefetch><link href=/js/chunk-52e459d1.93950a71.js rel=prefetch><link href=/js/chunk-56f47a01.30a916cf.js rel=prefetch><link href=/js/chunk-598ef6bc.6f7185a7.js rel=prefetch><link href=/js/chunk-626f6794.c02b420b.js rel=prefetch><link href=/js/chunk-e43a47d2.e05730b9.js rel=prefetch><link href=/css/chunk-vendors.c468b412.css rel=stylesheet integrity=sha384-ofPWjgx1CgDZdFhu4ov6Edpp/pDrIA+h8mVQMPAe7aSaIqPt9DLVPh10eqrAPD8C><link href=/css/index.8b943eaf.css rel=stylesheet integrity=sha384-qkx51J2CioZF0Nsp75w3Ked2RoV0pl3b7RkotiX4X6BK3W0Or/+4PzDBZz2SkpbB></head><body><div id=app></div><script src=/js/chunk-vendors.c14fd5f0.js integrity=sha384-GOSB05KkBF9PYSGdhPBWDDnYT0VXYComl2eBowBYa6uMcOPS450TE6rdaEWfBno0></script><script src=/js/index.049d3086.js integrity=sha384-zdtB8z50iVFbqSth+lqZ+GNzvSLXF+cbQjHtHhDcDHvPutQOuxi/419BAgevAPeK></script></body></html>
