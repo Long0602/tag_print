@@ -25,6 +25,7 @@ import html
 import os
 import sys
 import shutil
+import subprocess
 import tempfile
 
 import xlsxwriter
@@ -233,8 +234,49 @@ def process(src, dst):
     return len(labels)
 
 
+def mac_pick_input():
+    """macOS：用系统原生文件选择对话框（不依赖 Tk）。"""
+    script = ('POSIX path of (choose file with prompt '
+              '"请选择标签预览页面（preview.html）")')
+    try:
+        r = subprocess.run(['osascript', '-e', script],
+                           capture_output=True, text=True, timeout=300)
+        path = r.stdout.strip()
+        return path if path and os.path.isfile(path) else ''
+    except Exception:
+        return ''
+
+
+def mac_notify(title, message):
+    """macOS：用系统原生弹窗提示。"""
+    try:
+        msg = message.replace('\\', '\\\\').replace('"', '\\"')
+        script = ('display dialog "%s" buttons {"好"} '
+                  'default button 1 with title "%s" with icon note' % (msg, title))
+        subprocess.run(['osascript', '-e', script],
+                       capture_output=True, text=True, timeout=300)
+    except Exception:
+        pass
+
+
+def mac_ask_open_dir(dst):
+    """macOS：询问是否打开输出目录，是则用 Finder 打开。"""
+    try:
+        script = ('display dialog "已生成标签表格，是否打开所在文件夹？" '
+                  'buttons {"取消", "打开"} default button 2 '
+                  'with title "完成" with icon note')
+        r = subprocess.run(['osascript', '-e', script],
+                           capture_output=True, text=True, timeout=300)
+        if '打开' in r.stdout:
+            subprocess.Popen(['open', os.path.dirname(os.path.abspath(dst))])
+    except Exception:
+        pass
+
+
 def gui_pick_input():
-    """弹窗选择 preview.html（无 tkinter 时返回空串）。"""
+    """弹窗选择 preview.html（mac 用系统对话框，其他平台用 tkinter）。"""
+    if sys.platform == 'darwin':
+        return mac_pick_input()
     try:
         import tkinter as tk
         from tkinter import filedialog
@@ -250,7 +292,10 @@ def gui_pick_input():
 
 
 def gui_notify(title, message):
-    """弹窗提示（无 tkinter 时静默返回）。"""
+    """弹窗提示（mac 用系统对话框，其他平台用 tkinter，失败时静默）。"""
+    if sys.platform == 'darwin':
+        mac_notify(title, message)
+        return
     try:
         import tkinter as tk
         from tkinter import messagebox
@@ -264,6 +309,9 @@ def gui_notify(title, message):
 
 def gui_ask_open_dir(dst):
     """询问是否打开输出目录。"""
+    if sys.platform == 'darwin':
+        mac_ask_open_dir(dst)
+        return
     try:
         import tkinter as tk
         from tkinter import messagebox
@@ -273,8 +321,6 @@ def gui_ask_open_dir(dst):
             d = os.path.dirname(os.path.abspath(dst))
             if sys.platform == 'win32':
                 os.startfile(d)
-            elif sys.platform == 'darwin':
-                os.system('open "%s"' % d)
             else:
                 os.system('xdg-open "%s"' % d)
         root.destroy()

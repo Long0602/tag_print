@@ -1,4 +1,3 @@
-# GitHub Actions 自动打包：无需本地 Windows 电脑
 # 把项目文件夹上传到 GitHub 仓库后：
 #   1. 打开仓库页面 -> Actions 标签页
 #   2. 左侧点 "打包Windows EXE" -> 右侧 "Run workflow" 按钮
