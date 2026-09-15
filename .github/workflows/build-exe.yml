@@ -1,8 +1,8 @@
 # 把项目文件夹上传到 GitHub 仓库后：
 #   1. 打开仓库页面 -> Actions 标签页
 #   2. 左侧点 "打包Windows EXE" -> 右侧 "Run workflow" 按钮
-#   3. 运行完成后，在工作流页面底部 "Artifacts" 下载 备货标签转Excel.zip
-#      （zip 里就是 exe，发给同事双击即可用）
+#   3. 运行完成后，在工作流页面底部 "Artifacts" 下载 备货标签打印工具.zip
+#      （zip 里含两个 exe：桌面界面版 + 命令行版，发给同事双击即可用）
 name: 打包Windows EXE
 
 on:
@@ -10,6 +10,7 @@ on:
   push:
     paths:
       - 'export_labels_to_excel.py'
+      - 'label_gui.py'
       - '.github/workflows/build-exe.yml'
 
 jobs:
@@ -27,11 +28,15 @@ jobs:
       - name: 安装依赖
         run: pip install pyinstaller xlsxwriter pillow
 
-      - name: 打包 exe
-        run: pyinstaller --onefile --windowed --clean --name 备货标签转Excel export_labels_to_excel.py
+      - name: 打包 exe（桌面界面 + 命令行工具）
+        run: |
+          pyinstaller --onefile --windowed --clean --name 备货标签打印工具 label_gui.py
+          pyinstaller --onefile --windowed --clean --name 备货标签转Excel export_labels_to_excel.py
 
       - name: 上传 exe
         uses: actions/upload-artifact@v4
         with:
-          name: 备货标签转Excel
-          path: dist/备货标签转Excel.exe
+          name: 备货标签打印工具
+          path: |
+            dist/备货标签打印工具.exe
+            dist/备货标签转Excel.exe

@@ -205,8 +205,8 @@ def build_excel(labels, out_path, barcode_dir):
     wb.close()
 
 
-def process(src, dst):
-    """解析 html 并生成 xlsx，返回标签数量。"""
+def parse_file(src):
+    """解析 html 文件，返回标签列表。"""
     with open(src, encoding='utf-8') as f:
         content = f.read()
 
@@ -219,8 +219,34 @@ def process(src, dst):
         lab = parse_label(seg)
         if lab['texts'] or lab['barcode']:
             labels.append(lab)
+    return labels
+
+
+def get_unique_codes(labels):
+    """提取每个标签的唯一码（“唯 一 码”字段的数字部分）。"""
+    codes = []
+    for lab in labels:
+        code = ''
+        for t in lab['texts']:
+            if '唯一码' in t['text'].replace(' ', '') or '唯' in t['text'] and '码' in t['text']:
+                code = re.sub(r'[^0-9]', '', t['text'])
+                break
+        codes.append(code)
+    return codes
+
+
+def process(src, dst, copies=1):
+    """解析 html 并生成 xlsx，返回标签数量。
+
+    copies: 每个标签打印份数，同一唯一码连续重复（001,001,002,002...）。
+    """
+    labels = parse_file(src)
     if not labels:
         raise ValueError('文件中没有找到标签数据')
+
+    # 同一唯一码打印多份：每个标签按份数连续重复
+    copies = max(1, int(copies))
+    labels = [lab for lab in labels for _ in range(copies)]
 
     # 二维码 PNG 放临时目录，用完清理
     barcode_dir = tempfile.mkdtemp(prefix='label_bc_')

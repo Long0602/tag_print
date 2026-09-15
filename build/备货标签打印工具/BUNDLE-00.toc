@@ -1,0 +1,4 @@
+([('备货标签打印工具',
+   '/Users/opao_long/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_4ugovvwtkrdo22_6c3f/msg/file/2026-08/备货单管理 '
+   '- 供应商协同平台_files/dist/备货标签打印工具',
+   'EXECUTABLE')],)
